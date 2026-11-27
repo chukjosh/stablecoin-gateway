@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resolv replay | Stablecoin Integration Gateway</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main>
+  <h1>Resolv replay</h1>
+  <p class="lead">In March 2026 an attacker compromised a signing key at Resolv Labs and minted about 80 million unbacked tokens, and the price fell about 74 percent (Decrypt, 2026; BlockEden, 2026). This page replays that attack in a simulation. Choose which defences from the framework are switched on, then run the attack.</p>
+  <div class="notice">The model is an illustration calibrated to those two public figures. The bank holdings (2,000,000 tokens, plus 500,000 arriving during the crash) are example values.</div>
+
+  <div class="grid grid-2">
+    <section class="card">
+      <h2>Defences</h2>
+      <div id="defence-toggles"></div>
+      <button class="button secondary" id="all-on" type="button">All on</button>
+      <button class="button secondary" id="all-off" type="button">All off</button>
+      <button class="button" id="run" type="button">Run the attack</button>
+    </section>
+    <section class="card">
+      <h2>Outcome</h2>
+      <div id="outcome"><p>Press "Run the attack" to see the outcome.</p></div>
+    </section>
+  </div>
+
+  <h2>Which defences stop it? (each defence on its own)</h2>
+  <p class="lead">The table runs the same attack once with no defences, once with each defence alone, and once with all of them. It shows why the framework uses several layers.</p>
+  <div class="table-wrap" id="matrix"></div>
+</main>
+<script src="js/registry.js"></script>
+<script src="js/ledger.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/contract.js"></script>
+<script src="js/scenarios.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/page_resolv.js"></script>
+</body>
+</html>

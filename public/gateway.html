@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gateway | Stablecoin Integration Gateway</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main>
+  <h1>Remittance gateway</h1>
+  <p class="lead">Send a simulated inbound remittance to a Nigerian bank. Each control from the framework runs in order. If one fails, the transfer is blocked and nothing is posted. Switch controls off on the right to see what each one protects.</p>
+  <p id="server-status"></p>
+
+  <div class="grid grid-2">
+    <section class="card">
+      <h2>Remittance request</h2>
+      <p>Quick examples:
+        <button class="button secondary" data-example="normal">Normal</button>
+        <button class="button secondary" data-example="partner">Unlicensed partner</button>
+        <button class="button secondary" data-example="issuer">Unlicensed issuer</button>
+        <button class="button secondary" data-example="stale">Stale reserves</button>
+        <button class="button secondary" data-example="sanctioned">Sanctioned wallet</button>
+        <button class="button secondary" data-example="large">Over the limit</button>
+        <button class="button secondary" data-example="weekend">Saturday</button>
+      </p>
+      <form id="request-form">
+        <label for="partner">Payment partner</label><select id="partner"></select>
+        <label for="token">Token</label><select id="token"></select>
+        <label for="chain">Blockchain</label><select id="chain"></select>
+        <label for="amount">Amount (USD)</label><input id="amount" type="number" min="1" step="1" value="200">
+        <label for="rate">Naira per US dollar (illustrative)</label><input id="rate" type="number" min="1" step="1" value="1500">
+        <label for="sender">Sending wallet</label><input id="sender" type="text" value="0xSENDER0000000000000000000000000000000001">
+        <label for="beneficiary">Beneficiary account</label><select id="beneficiary"></select>
+        <label for="day">Day of the week</label>
+        <select id="day">
+          <option>Monday</option><option>Tuesday</option><option selected>Wednesday</option><option>Thursday</option>
+          <option>Friday</option><option>Saturday</option><option>Sunday</option>
+        </select>
+        <button class="button" type="submit">Send remittance</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Bank controls (policy)</h2>
+      <button class="button secondary" id="all-on" type="button">All on</button>
+      <button class="button secondary" id="all-off" type="button">All off</button>
+      <button class="button danger" id="reset" type="button">Reset simulation</button>
+      <div id="control-toggles"></div>
+      <h3>Limits</h3>
+      <label for="single-limit">Single transfer limit (USD)</label><input id="single-limit" type="number" min="1" value="10000">
+      <label for="daily-limit">Daily limit (USD)</label><input id="daily-limit" type="number" min="1" value="50000">
+      <label for="attestation-days">Maximum reserve attestation age (days)</label><input id="attestation-days" type="number" min="1" value="30">
+    </section>
+  </div>
+
+  <section id="result-area" class="card" style="margin-top:1rem" hidden>
+    <h2>Result</h2>
+    <div id="result-banner"></div>
+    <div id="result-steps"></div>
+  </section>
+
+  <h2>Ledgers after each transfer</h2>
+  <div id="metrics" class="metrics"></div>
+  <div class="grid grid-2">
+    <div><h3>Bank ledger (naira)</h3><div class="table-wrap" id="bank-ledger"></div></div>
+    <div><h3>Token ledger</h3><div class="table-wrap" id="token-ledger"></div></div>
+  </div>
+</main>
+<script src="js/registry.js"></script>
+<script src="js/ledger.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/page_gateway.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contract | Stablecoin Integration Gateway</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main>
+  <h1>Stablecoin contract safeguards</h1>
+  <p class="lead">A simulated stablecoin contract with the safeguards the framework recommends. Try to mint with too few approvals, above the daily cap or without reserves, then freeze a wallet or pause the contract. Switch a safeguard off to see what it protects.</p>
+  <div id="state-metrics" class="metrics"></div>
+
+  <div class="grid grid-2">
+    <section class="card">
+      <h2>Safeguards</h2>
+      <div id="safeguard-toggles"></div>
+      <button class="button danger" id="reset" type="button">Reset contract</button>
+      <button class="button secondary" id="new-day" type="button">Start a new day (reset daily mint counter)</button>
+    </section>
+
+    <section class="card">
+      <h2>Actions</h2>
+      <h3>Deposit reserves</h3>
+      <label for="deposit-amount">Amount (USD)</label><input id="deposit-amount" type="number" min="1" value="500000">
+      <button class="button secondary" id="deposit" type="button">Deposit</button>
+
+      <h3>Mint tokens</h3>
+      <label for="mint-amount">Amount</label><input id="mint-amount" type="number" min="1" value="500000">
+      <label for="mint-wallet">To wallet</label><input id="mint-wallet" type="text" value="Customer wallet">
+      <label>Approvals (signing keys used)</label>
+      <div class="radio-row" id="approver-keys"></div>
+      <button class="button" id="mint" type="button">Mint</button>
+
+      <h3>Transfer and redeem</h3>
+      <label for="from-wallet">From wallet</label><input id="from-wallet" type="text" value="Issuer treasury">
+      <label for="to-wallet">To wallet</label><input id="to-wallet" type="text" value="Customer wallet">
+      <label for="move-amount">Amount</label><input id="move-amount" type="number" min="1" value="1000">
+      <button class="button" id="transfer" type="button">Transfer</button>
+      <button class="button secondary" id="redeem" type="button">Redeem from "From wallet"</button>
+
+      <h3>Freeze and pause</h3>
+      <label for="freeze-wallet">Wallet to freeze or unfreeze</label><input id="freeze-wallet" type="text" value="Customer wallet">
+      <button class="button gold" id="freeze" type="button">Freeze</button>
+      <button class="button secondary" id="unfreeze" type="button">Unfreeze</button>
+      <button class="button gold" id="pause" type="button">Pause contract</button>
+      <button class="button secondary" id="unpause" type="button">Unpause</button>
+    </section>
+  </div>
+
+  <div class="grid grid-2" style="margin-top:1rem">
+    <div><h2>Balances</h2><div class="table-wrap" id="balances"></div></div>
+    <div><h2>Activity log (newest first)</h2><div class="table-wrap" id="activity-log"></div></div>
+  </div>
+</main>
+<script src="js/registry.js"></script>
+<script src="js/ledger.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/contract.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/page_contract.js"></script>
+</body>
+</html>

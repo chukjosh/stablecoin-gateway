@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guide | Stablecoin Integration Gateway</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main>
+  <h1>Guide</h1>
+  <p class="lead">How to use each page. The full setup instructions are in <code>README.md</code> and in the Word user guide.</p>
+  <div class="grid grid-2">
+    <section class="card"><h2>Gateway</h2><p>Pick a partner, token, chain and amount, then press <b>Send remittance</b>. Each control runs in order and shows Passed, Failed or Switched off. Use the quick example buttons to load a ready-made case. Switch controls off on the right to see what each one protects, and use <b>Reset simulation</b> to start again.</p></section>
+    <section class="card"><h2>Contract</h2><p>Try minting with one key, then two keys. Try minting above the daily cap or without reserves (deposit reserves first). Freeze a wallet and try to transfer from it. Pause the contract and try to mint. Switch a safeguard off to see the risk it removes.</p></section>
+    <section class="card"><h2>Resolv replay</h2><p>Choose which defences are on and press <b>Run the attack</b>. The timeline shows what happened. The table at the bottom runs the attack with each defence on its own.</p></section>
+    <section class="card"><h2>Checklist</h2><p>Answer Yes, Partly or No for each question. The score updates by layer. Press <b>Save this score</b> to add it to the audit log, or <b>Print</b> to keep a copy.</p></section>
+    <section class="card"><h2>Results</h2><p>Press <b>Run all scenarios</b> to run the 16 tests. They are saved, and with <code>server.py</code> they are also written to <code>data/test_results.json</code>. The audit log can be exported as JSON or CSV.</p></section>
+    <section class="card"><h2>Reading the colours</h2><p><span class="badge pass">Green</span> means passed or stopped. <span class="badge fail">Red</span> means failed or attack succeeded. <span class="badge warn">Gold</span> means a control is switched off or damage was limited. Grey means not reached.</p></section>
+  </div>
+  <h2>Where the records are kept</h2>
+  <p>With <code>python server.py</code> running, the audit log and test results are saved in the <code>data</code> folder as well as in the browser. If you open the pages without the server, the records stay in the browser only, and clearing browser data removes them.</p>
+</main>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script>SG.UI.buildPage("guide");</script>
+</body>
+</html>

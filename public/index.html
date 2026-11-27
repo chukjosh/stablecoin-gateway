@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stablecoin Integration Gateway</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main>
+  <h1>Stablecoin Integration Gateway</h1>
+  <p class="lead">A working model of the five-layer framework from our research, <em>Integrating Stablecoin Payment Systems with Commercial Banking Infrastructure: A Technical and Security Perspective</em>. It lets you send a simulated remittance through a bank's controls, test a stablecoin contract's safeguards, replay the Resolv attack, and score a bank's readiness.</p>
+  <div class="notice">This is an educational simulation. The licences, wallets, sanctions list and finality times are illustrative examples, and no real money, tokens or blockchain are used.</div>
+  <p id="server-status"></p>
+
+  <h2>Where to start</h2>
+  <div class="grid grid-3">
+    <a class="card" href="gateway.html"><h3>1. Gateway</h3><p>Send an inbound remittance to a Nigerian bank and watch each control pass or block it.</p></a>
+    <a class="card" href="contract.html"><h3>2. Contract</h3><p>Mint, transfer, freeze and pause a simulated stablecoin, with safeguards you can switch off.</p></a>
+    <a class="card" href="resolv.html"><h3>3. Resolv replay</h3><p>Replay a key compromise and see which defences stop it.</p></a>
+    <a class="card" href="checklist.html"><h3>4. Checklist</h3><p>Score a bank's readiness across the five layers.</p></a>
+    <a class="card" href="results.html"><h3>5. Results</h3><p>Run all 16 test scenarios and read the audit log.</p></a>
+    <a class="card" href="guide.html"><h3>6. Guide</h3><p>How to use every page, and how to set the project up.</p></a>
+  </div>
+
+  <h2>The five-layer framework</h2>
+  <div class="layer-stack">
+    <div class="layer"><b>5  Governance</b><span>Policy, vendor due diligence, regulatory tracking, exit plan</span></div>
+    <div class="layer"><b>4  Security and compliance</b><span>Mint limits, audits, wallet screening, incident response</span></div>
+    <div class="layer"><b>3  Bank integration</b><span>Secure custody, 24-hour reconciliation, weekend liquidity</span></div>
+    <div class="layer"><b>2  Ledger</b><span>Approved chains, finality thresholds, concentration limits</span></div>
+    <div class="layer"><b>1  Asset</b><span>Issuer licence, reserve attestation, redemption testing</span></div>
+  </div>
+</main>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script>
+  SG.UI.buildPage("home");
+  SG.UI.showServerStatus();
+</script>
+</body>
+</html>

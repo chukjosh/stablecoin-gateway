@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Results | Stablecoin Integration Gateway</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main>
+  <h1>Results and audit log</h1>
+  <p class="lead">The 16 test scenarios are the evaluation of the framework in this project. Each one states what the framework should do and checks that it does. The audit log lists everything you did on the other pages.</p>
+  <p id="server-status"></p>
+
+  <h2>Test scenarios</h2>
+  <button class="button" id="run-all" type="button">Run all scenarios</button>
+  <button class="button secondary" id="export-results" type="button">Export results (JSON)</button>
+  <div id="results-summary"></div>
+  <div class="table-wrap" id="results-table"></div>
+
+  <h2>Audit log</h2>
+  <button class="button secondary" id="refresh-log" type="button">Refresh</button>
+  <button class="button secondary" id="export-json" type="button">Export JSON</button>
+  <button class="button secondary" id="export-csv" type="button">Export CSV</button>
+  <button class="button danger" id="clear-log" type="button">Clear log</button>
+  <div class="table-wrap" id="audit-table"></div>
+</main>
+<script src="js/registry.js"></script>
+<script src="js/ledger.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/contract.js"></script>
+<script src="js/scenarios.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/page_results.js"></script>
+</body>
+</html>

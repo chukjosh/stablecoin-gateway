@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checklist | Stablecoin Integration Gateway</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main>
+  <h1>Bank readiness checklist</h1>
+  <p class="lead">Answer the 21 questions from Appendix B of the report. Yes scores 1, Partly scores 0.5 and No scores 0. The score is shown for each of the five layers and overall. Your answers are saved automatically.</p>
+  <div class="grid grid-2">
+    <section class="card"><h2>Score</h2><div id="overall"></div><div id="layer-scores"></div>
+      <button class="button" id="save-score" type="button">Save this score to the audit log</button>
+      <button class="button secondary" id="print" type="button">Print</button>
+      <button class="button danger" id="clear" type="button">Clear all answers</button>
+      <p id="save-message" class="lead"></p>
+    </section>
+    <section class="card"><h2>Questions</h2><div id="questions"></div></section>
+  </div>
+</main>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/checklistData.js"></script>
+<script src="js/page_checklist.js"></script>
+</body>
+</html>
