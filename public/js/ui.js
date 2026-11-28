@@ -74,5 +74,20 @@
     link.remove();
   }
 
-  window.SG.UI = { buildPage, showServerStatus, renderSteps, escapeHtml, formatNumber, downloadTextFile };
+  /* Counts a number up (or down) on screen. A duration of 0 shows the final value at once. */
+  function animateNumber(element, fromValue, toValue, durationMilliseconds, prefix) {
+    const text = (value) => prefix + Number(Math.round(value)).toLocaleString("en-US");
+    if (durationMilliseconds <= 0) { element.textContent = text(toValue); return Promise.resolve(); }
+    return new Promise((resolve) => {
+      const startTime = performance.now();
+      function frame(now) {
+        const progress = Math.min(1, (now - startTime) / durationMilliseconds);
+        element.textContent = text(fromValue + (toValue - fromValue) * progress);
+        if (progress < 1) requestAnimationFrame(frame); else resolve();
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
+  window.SG.UI = { animateNumber, buildPage, showServerStatus, renderSteps, escapeHtml, formatNumber, downloadTextFile };
 })();

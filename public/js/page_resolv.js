@@ -18,12 +18,27 @@
 
   function outcomeHtml(result) {
     const stopped = result.unbackedTokensMinted === 0;
-    return '<div class="status-banner ' + (stopped ? "completed" : "blocked") + '">' + (stopped ? "Attack stopped: no unbacked tokens were created." : "Attack succeeded: unbacked tokens were created.") + "</div>" +
+    return '<div class="status-banner ' + (stopped ? "completed" : "blocked") + ' reveal">' + (stopped ? "Attack stopped: no unbacked tokens were created." : "Attack succeeded: unbacked tokens were created.") + "</div>" +
       '<div class="metrics">' +
-      '<div class="metric"><div class="value">' + UI.formatNumber(result.unbackedTokensMinted) + '</div><div class="label">Unbacked tokens minted</div></div>' +
-      '<div class="metric"><div class="value">USD ' + result.priceAfterAttackInUsd.toFixed(2) + '</div><div class="label">Price after the attack</div></div>' +
-      '<div class="metric"><div class="value">USD ' + UI.formatNumber(result.bankLossInUsd) + '</div><div class="label">Bank loss</div></div></div>' +
-      '<h3>Timeline</h3><ol class="timeline">' + result.timeline.map((line) => "<li>" + UI.escapeHtml(line) + "</li>").join("") + "</ol>";
+      '<div class="metric"><div class="value" id="metric-minted">0</div><div class="label">Unbacked tokens minted</div></div>' +
+      '<div class="metric"><div class="value" id="metric-price">USD 1.00</div><div class="label">Price after the attack</div></div>' +
+      '<div class="metric"><div class="value" id="metric-loss">USD 0</div><div class="label">Bank loss</div></div></div>' +
+      '<div class="label">Token price</div><div class="price-meter"><div id="price-meter-fill"></div></div>' +
+      '<h3>Timeline</h3><ol class="timeline">' + result.timeline.map((line, index) =>
+        '<li class="reveal" style="animation-delay:' + (index * 0.55) + 's">' + UI.escapeHtml(line) + "</li>").join("") + "</ol>";
+  }
+
+  /* Animates the numbers and the price meter after the outcome has been drawn. */
+  function animateOutcome(result) {
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const duration = reducedMotion ? 0 : 1200;
+    UI.animateNumber(document.getElementById("metric-minted"), 0, result.unbackedTokensMinted, duration, "");
+    UI.animateNumber(document.getElementById("metric-loss"), 0, result.bankLossInUsd, duration, "USD ");
+    const fill = document.getElementById("price-meter-fill");
+    const priceText = document.getElementById("metric-price");
+    priceText.textContent = "USD " + result.priceAfterAttackInUsd.toFixed(2);
+    fill.style.background = result.priceAfterAttackInUsd >= 0.98 ? "var(--pass)" : "var(--fail)";
+    setTimeout(() => { fill.style.width = Math.round(result.priceAfterAttackInUsd * 100) + "%"; }, 60);
   }
 
   function drawMatrix() {
@@ -40,6 +55,7 @@
   document.getElementById("run").addEventListener("click", async () => {
     const result = Scenarios.runResolvReplay(defenceSettings);
     document.getElementById("outcome").innerHTML = outcomeHtml(result);
+    animateOutcome(result);
     const switchedOn = Scenarios.RESOLV_DEFENCES.filter((defence) => defenceSettings[defence.id]).map((defence) => defence.name);
     await window.SG.Store.addAuditEntry({
       source: "Resolv replay",

@@ -11,9 +11,9 @@ illustrative examples. No real money, tokens or blockchain are used.
 
 | Page | What you can do |
 |---|---|
-| **Gateway** | Send an inbound remittance to a Nigerian bank. Ten controls from the framework run in order and either pass, fail or are switched off. Completed transfers post to a bank ledger and a token ledger, and the two are reconciled. |
+| **Gateway** | Click a situation card and watch an inbound remittance to a Nigerian bank as an **animation**: a token travels through six stages and the ten framework controls light up one by one (passed, failed or switched off). Completed transfers post to a bank ledger and a token ledger, and the two are reconciled. A master switch turns all controls off, and Speed and Replay controls change the playback. |
 | **Contract** | Try a simulated stablecoin contract: multi-party minting, a daily mint cap, a reserve backing check, pause and freeze. |
-| **Resolv replay** | Replay the March 2026 key compromise and see which defences stop it, one at a time or together. |
+| **Resolv replay** | Replay the March 2026 key compromise with an animated timeline and price meter, and see which defences stop it, one at a time or together. |
 | **Checklist** | Score a bank's readiness with the 21-question checklist from Appendix B of the report. |
 | **Results** | Run 16 test scenarios (the evaluation of the framework) and read or export the audit log. |
 | **Guide** | Short help for every page. |
