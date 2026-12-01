@@ -193,17 +193,23 @@
     token.className = "token";
     $("result-banner").innerHTML = "";
     $("lesson").innerHTML = "";
+    $("next-step").innerHTML = "";
     $("result-steps-wrapper").innerHTML = "";
   }
 
+  /* The token travels on a lane above the stages (on wide screens) or beside them (on phones),
+     so it never covers the text inside a stage. */
   function moveTokenToNode(nodeIndex) {
     const stage = $("stage");
     const node = $("stage-node-" + nodeIndex);
     const stageBox = stage.getBoundingClientRect();
     const nodeBox = node.getBoundingClientRect();
     const tokenElement = $("token");
-    const x = nodeBox.left - stageBox.left + nodeBox.width / 2 - tokenElement.offsetWidth / 2;
-    const y = nodeBox.top - stageBox.top + nodeBox.height / 2 - tokenElement.offsetHeight / 2;
+    const tokenSize = tokenElement.offsetWidth || 34;
+    const stagesAreStacked = window.getComputedStyle(stage).flexDirection === "column";
+    const laneOffset = 22 - tokenSize / 2;                    // the dashed lane is 22 px from the edge
+    const x = stagesAreStacked ? laneOffset : nodeBox.left - stageBox.left + nodeBox.width / 2 - tokenSize / 2;
+    const y = stagesAreStacked ? nodeBox.top - stageBox.top + nodeBox.height / 2 - tokenSize / 2 : laneOffset;
     tokenElement.style.transform = "translate(" + Math.round(x) + "px, " + Math.round(y) + "px)";
   }
 
@@ -241,6 +247,7 @@
     moveTokenToNode(0);
     void $("token").offsetWidth;            // force the browser to apply the start position
     $("token").style.transition = "";
+    $("token").classList.add("visible");
     await travelTo(0, "1. The sender abroad pays USD " + UI.formatNumber(request.amountInUsd) + " to " + request.partnerName + ".", 300);
     if (isCancelled()) return;
     await travelTo(1, "2. The partner turns the payment into " + request.tokenSymbol + " tokens.", 300);
@@ -287,7 +294,7 @@
       if (isCancelled()) return;
       setNodeState(5, "done");
       $("token").classList.add("finished");
-      setCaption("Completed: the beneficiary was credited NGN " + UI.formatNumber(amountInNaira) + ".");
+      setCaption("Done: every control passed and the customer was credited.");
     }
 
     // Final summary
@@ -296,10 +303,27 @@
       reconciliationText = " Reconciliation: tokens redeemed USD " + UI.formatNumber(result.reconciliation.tokensRedeemedInUsd) +
         ", bank credited USD " + UI.formatNumber(result.reconciliation.bankCreditedInUsd) + (result.reconciliation.matched ? " (matched)." : " (MISMATCH).");
     }
-    $("result-banner").innerHTML = '<div class="status-banner ' + result.status.toLowerCase() + ' reveal">' + UI.escapeHtml(result.summary + reconciliationText) + "</div>";
+    const failedStep = result.steps.find((step) => step.outcome === "failed");
+    const bannerText = failedStep
+      ? result.summary + " " + failedStep.detail + " Nothing was posted."
+      : result.summary + reconciliationText;
+    $("result-banner").innerHTML = '<div class="status-banner ' + result.status.toLowerCase() + ' reveal">' + UI.escapeHtml(bannerText) + "</div>";
     if (situationLesson) $("lesson").innerHTML = '<div class="lesson reveal"><b>What to learn:</b> ' + UI.escapeHtml(situationLesson) + "</div>";
     $("result-steps-wrapper").innerHTML = "<details style='margin-top:.6rem'><summary>Show the control results as a list</summary>" + UI.renderSteps(result.steps) + "</details>";
+    drawNextStepButton();
     drawLedgers();
+  }
+
+  /* Offers the most useful next action: compare the same situation with the controls switched off, or back on. */
+  function drawNextStepButton() {
+    if (!lastRun || !lastRun.situation) return;
+    const controlsAreOn = Controls.CONTROL_DEFINITIONS.every((control) => policy.enabledByControlId[control.id]);
+    $("next-step").innerHTML = '<div class="next-step reveal"><button class="button gold" id="next-step-button" type="button">' +
+      (controlsAreOn ? "Run this again with the controls OFF" : "Turn the controls back ON and run it again") + "</button></div>";
+    $("next-step-button").addEventListener("click", () => {
+      setAllControls(!controlsAreOn);
+      chooseSituation(lastRun.situation.id);
+    });
   }
 
   /* ---------- running a remittance ---------- */
@@ -313,6 +337,7 @@
     currentRunId += 1;
     const runId = currentRunId;
     const result = Controls.processRemittance(request, policy, bankState);   // the real work happens here
+    scrollStageIntoView();
     lastRun = { request, result, situation };
     await window.SG.Store.addAuditEntry({
       source: "Gateway",
@@ -322,6 +347,12 @@
       controlsSwitchedOff: Controls.CONTROL_DEFINITIONS.filter((control) => !policy.enabledByControlId[control.id]).map((control) => control.name),
     });
     await playAnimation(request, result, situation ? situation.lesson : "", runId);
+  }
+
+  function scrollStageIntoView() {
+    const stage = $("stage");
+    const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (stage.scrollIntoView) stage.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "center" });
   }
 
   function chooseSituation(situationId) {

@@ -83,6 +83,56 @@
   document.getElementById("reset").addEventListener("click", () => { safeguardSettings = { multiPartyApproval: true, mintCap: true, reserveBackingCheck: true, pauseFunction: true, freezeFunction: true }; drawToggles(); newContract(); });
   document.getElementById("new-day").addEventListener("click", () => { contract.resetDailyMintCounter(); draw(); });
 
+  /* ---------- quick tries: ready-made situations with a plain-English explanation ---------- */
+
+  const QUICK_TRIES = {
+    oneKey: {
+      title: "Mint with one key",
+      learn: "Multi-party approval means one stolen key cannot create tokens alone (the weakness in the Resolv attack).",
+      run() { contract.depositReserves(500000); return contract.mint(500000, "Customer wallet", ["Issuer key A"]); },
+    },
+    twoKeys: {
+      title: "Mint with two keys",
+      learn: "With two valid approvals and enough reserves, a normal mint goes through.",
+      run() { contract.depositReserves(500000); return contract.mint(500000, "Customer wallet", ["Issuer key A", "Issuer key B"]); },
+    },
+    aboveCap: {
+      title: "Mint above the daily cap",
+      learn: "A daily cap limits the damage if keys are ever misused, because only a small amount can be created in a day.",
+      run() { contract.depositReserves(2000000); return contract.mint(2000000, "Customer wallet", ["Issuer key A", "Issuer key B"]); },
+    },
+    noReserves: {
+      title: "Mint without reserves",
+      learn: "The reserve check refuses to create tokens that are not backed one for one, which protects the peg.",
+      run() { return contract.mint(500000, "Customer wallet", ["Issuer key A", "Issuer key B"]); },
+    },
+    frozen: {
+      title: "Transfer from a frozen wallet",
+      learn: "Freezing lets the issuer or a bank stop suspicious funds quickly, which supports financial crime controls.",
+      run() { contract.transfer("Issuer treasury", "Customer wallet", 1000); contract.freezeWallet("Customer wallet"); return contract.transfer("Customer wallet", "Other wallet", 500); },
+    },
+    paused: {
+      title: "Mint while paused",
+      learn: "A pause lets the issuer stop everything at once while an incident is investigated.",
+      run() { contract.depositReserves(500000); contract.pause(); return contract.mint(500000, "Customer wallet", ["Issuer key A", "Issuer key B"]); },
+    },
+  };
+
+  async function runQuickTry(tryId) {
+    const quickTry = QUICK_TRIES[tryId];
+    newContract();                                   // a fresh contract, using the safeguards currently ticked
+    const result = quickTry.run();
+    draw();
+    const resultText = result.ok ? "Allowed: " + result.reason : "Rejected: " + result.reason;
+    document.getElementById("quick-result").innerHTML =
+      "<b>" + UI.escapeHtml(quickTry.title) + ":</b> " + UI.escapeHtml(resultText) + "<br><span style='font-weight:400'>" + UI.escapeHtml(quickTry.learn) + "</span>";
+    await window.SG.Store.addAuditEntry({ source: "Contract", summary: "Quick try: " + quickTry.title, status: result.ok ? "OK" : "Rejected", detail: result.reason });
+  }
+
+  document.querySelectorAll("[data-try]").forEach((button) => {
+    button.addEventListener("click", () => runQuickTry(button.dataset.try));
+  });
+
   UI.buildPage("contract");
   drawToggles();
   drawApproverKeys();

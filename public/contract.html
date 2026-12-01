@@ -10,7 +10,20 @@
 <main>
   <h1>Stablecoin contract safeguards</h1>
   <p class="lead">A simulated stablecoin contract with the safeguards the framework recommends. Try to mint with too few approvals, above the daily cap or without reserves, then freeze a wallet or pause the contract. Switch a safeguard off to see what it protects.</p>
-  <div id="state-metrics" class="metrics"></div>
+  <section class="card">
+    <h2>Quick tries</h2>
+    <p class="lead" style="margin-top:0">Click one to run it on a fresh contract and read what happened. Then switch a safeguard off below and click it again to see the difference.</p>
+    <div class="quick-tries">
+      <button class="button secondary" data-try="oneKey" type="button">Mint with one key</button>
+      <button class="button secondary" data-try="twoKeys" type="button">Mint with two keys</button>
+      <button class="button secondary" data-try="aboveCap" type="button">Mint above the daily cap</button>
+      <button class="button secondary" data-try="noReserves" type="button">Mint without reserves</button>
+      <button class="button secondary" data-try="frozen" type="button">Transfer from a frozen wallet</button>
+      <button class="button secondary" data-try="paused" type="button">Mint while paused</button>
+    </div>
+    <div class="caption" id="quick-result" aria-live="polite">Pick a quick try.</div>
+  </section>
+  <div id="state-metrics" class="metrics" style="margin-top:1rem"></div>
 
   <div class="grid grid-2">
     <section class="card">
@@ -21,7 +34,7 @@
     </section>
 
     <section class="card">
-      <h2>Actions</h2>
+      <h2>Actions (advanced)</h2>
       <h3>Deposit reserves</h3>
       <label for="deposit-amount">Amount (USD)</label><input id="deposit-amount" type="number" min="1" value="500000">
       <button class="button secondary" id="deposit" type="button">Deposit</button>

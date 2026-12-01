@@ -56,6 +56,8 @@
     const result = Scenarios.runResolvReplay(defenceSettings);
     document.getElementById("outcome").innerHTML = outcomeHtml(result);
     animateOutcome(result);
+    const outcomePanel = document.getElementById("outcome");
+    if (outcomePanel.scrollIntoView) outcomePanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
     const switchedOn = Scenarios.RESOLV_DEFENCES.filter((defence) => defenceSettings[defence.id]).map((defence) => defence.name);
     await window.SG.Store.addAuditEntry({
       source: "Resolv replay",

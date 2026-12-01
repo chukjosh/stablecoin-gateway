@@ -12,11 +12,13 @@ illustrative examples. No real money, tokens or blockchain are used.
 | Page | What you can do |
 |---|---|
 | **Gateway** | Click a situation card and watch an inbound remittance to a Nigerian bank as an **animation**: a token travels through six stages and the ten framework controls light up one by one (passed, failed or switched off). Completed transfers post to a bank ledger and a token ledger, and the two are reconciled. A master switch turns all controls off, and Speed and Replay controls change the playback. |
-| **Contract** | Try a simulated stablecoin contract: multi-party minting, a daily mint cap, a reserve backing check, pause and freeze. |
+| **Contract** | Click a **Quick try** (mint with one key, above the cap, without reserves, from a frozen wallet, while paused) and read a plain-English explanation. Switch a safeguard off and click it again to see the difference. An advanced panel allows free experiments. |
 | **Resolv replay** | Replay the March 2026 key compromise with an animated timeline and price meter, and see which defences stop it, one at a time or together. |
 | **Checklist** | Score a bank's readiness with the 21-question checklist from Appendix B of the report. |
 | **Results** | Run 16 test scenarios (the evaluation of the framework) and read or export the audit log. |
 | **Guide** | Short help for every page. |
+
+The site is designed to be simple: the home page has a **Start the demo** button, every page explains what to do, and it works on a phone (a one-row swipeable menu, two-column situation cards and a vertical animation).
 
 The pages are plain **HTML, CSS and JavaScript**. A small Python file, `server.py`, serves the
 files and can save the audit log and test results to the `data` folder.
@@ -131,7 +133,7 @@ than 200 KB are refused, and only files inside `public/` are served.
 ## Hosting as a static site
 
 The `public` folder can be uploaded to any static host (for example GitHub Pages, Netlify or
-Vercel). Without `server.py` the records are kept in the visitor's browser only.
+Vercel). On Vercel: framework preset **Other**, no build command, no install command, output directory **public**. Without `server.py` the records are kept in the visitor's browser only.
 
 ## Limits
 
