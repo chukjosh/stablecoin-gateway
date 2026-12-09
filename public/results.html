@@ -9,7 +9,7 @@
 <body>
 <main>
   <h1>Results and audit log</h1>
-  <p class="lead">The 16 test scenarios are the evaluation of the framework in this project. Each one states what the framework should do and checks that it does. The audit log lists everything you did on the other pages.</p>
+  <p class="lead">The 16 scenarios and the CBN rule tests are the evaluation of the framework in this project. Each one states what the framework should do and checks that it does. The audit log lists everything you did on the other pages.</p>
   <p id="server-status"></p>
 
   <h2>Test scenarios</h2>
@@ -17,6 +17,11 @@
   <button class="button secondary" id="export-results" type="button">Export results (JSON)</button>
   <div id="results-summary"></div>
   <div class="table-wrap" id="results-table"></div>
+
+  <h2>CBN rule tests</h2>
+  <p class="lead">The compliance-as-code rules for the CBN Regulations are tested too. They run with the scenarios above.</p>
+  <div id="rule-tests-summary"></div>
+  <div class="table-wrap" id="rule-tests-table"></div>
 
   <h2>Audit log</h2>
   <button class="button secondary" id="refresh-log" type="button">Refresh</button>
@@ -30,6 +35,7 @@
 <script src="js/controls.js"></script>
 <script src="js/contract.js"></script>
 <script src="js/scenarios.js"></script>
+<script src="js/cbn_rules.js"></script>
 <script src="js/store.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/page_results.js"></script>

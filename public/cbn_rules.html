@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CBN rules | Stablecoin Integration Gateway</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main>
+  <h1>CBN rules, checked by software</h1>
+  <p class="lead">Nigeria's Regulations for the Operations of Non-Security Virtual Assets took effect on 5 November 2026. Here the rules are written as small checks, so a bank can test a product, a trade or a token against them. This is "compliance as code".</p>
+  <div class="notice"><b>Check before you rely on it.</b> The clause numbers, amounts and deadlines come from a law-firm summary of the Regulations (Legal 500, 2026), not from the CBN text. This is an educational model, not legal advice.</div>
+
+  <section class="card">
+    <h2 class="step-heading"><span class="step-number">1</span> Pick a case</h2>
+    <div class="scenario-grid" id="case-cards"></div>
+  </section>
+
+  <section class="card" id="result-card" style="margin-top:1rem;scroll-margin-top:.8rem">
+    <h2 class="step-heading"><span class="step-number">2</span> See which rules pass or fail</h2>
+    <div class="caption" id="case-caption" aria-live="polite">Pick a case above to start.</div>
+    <div id="case-result"></div>
+  </section>
+
+  <h2>The rule tests</h2>
+  <p class="lead">Every rule has a compliant example that must pass and a non-compliant example that must fail. The engine is also tested on which rules apply to which case.</p>
+  <button class="button" id="run-rule-tests" type="button">Run the rule tests</button>
+  <div id="rule-tests-summary"></div>
+  <div class="table-wrap" id="rule-tests-table"></div>
+
+  <h2>The rule library</h2>
+  <div class="table-wrap" id="rule-library"></div>
+</main>
+<script src="js/store.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/cbn_rules.js"></script>
+<script src="js/page_cbn.js"></script>
+</body>
+</html>

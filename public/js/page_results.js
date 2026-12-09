@@ -19,6 +19,17 @@
       ).join("") + "</table>";
   }
 
+  function drawRuleTests(ruleTests) {
+    if (!ruleTests) return;
+    document.getElementById("rule-tests-summary").innerHTML = '<div class="metrics"><div class="metric"><div class="value">' + ruleTests.passedCount + " of " + ruleTests.totalCount + '</div><div class="label">rule tests passed</div></div></div>';
+    document.getElementById("rule-tests-table").innerHTML =
+      "<table><tr><th>ID</th><th>Clause</th><th>Test</th><th>Expected</th><th>Observed</th><th>Result</th></tr>" +
+      ruleTests.results.map((test) =>
+        "<tr><td>" + test.id + "</td><td>" + UI.escapeHtml(test.clauses) + "</td><td>" + UI.escapeHtml(test.name) + "</td><td>" + UI.escapeHtml(test.expected) + "</td><td>" + UI.escapeHtml(test.observed) +
+        '</td><td><span class="badge ' + (test.passed ? "pass" : "fail") + '">' + (test.passed ? "Pass" : "Fail") + "</span></td></tr>"
+      ).join("") + "</table>";
+  }
+
   async function drawAuditLog() {
     latestAuditEntries = await Store.getAuditEntries();
     const rows = latestAuditEntries.slice().reverse().slice(0, 100).map((entry) =>
@@ -38,9 +49,11 @@
 
   document.getElementById("run-all").addEventListener("click", async () => {
     const summary = window.SG.Scenarios.runAllScenarios();
+    summary.ruleTests = window.SG.CbnRules.runRuleTests();
     const saved = await Store.saveTestResults(summary);
     drawResults(saved);
-    await Store.addAuditEntry({ source: "Results", summary: "Ran all scenarios", status: summary.passedCount + " of " + summary.totalCount + " passed", detail: "" });
+    drawRuleTests(saved.ruleTests);
+    await Store.addAuditEntry({ source: "Results", summary: "Ran all scenarios and rule tests", status: summary.passedCount + " of " + summary.totalCount + " scenarios and " + summary.ruleTests.passedCount + " of " + summary.ruleTests.totalCount + " rule tests passed", detail: "" });
     drawAuditLog();
   });
   document.getElementById("export-results").addEventListener("click", () => {
@@ -58,6 +71,6 @@
 
   UI.buildPage("results");
   UI.showServerStatus();
-  Store.getTestResults().then((saved) => { if (saved && saved.results) drawResults(saved); });
+  Store.getTestResults().then((saved) => { if (saved && saved.results) { drawResults(saved); drawRuleTests(saved.ruleTests); } });
   drawAuditLog();
 })();

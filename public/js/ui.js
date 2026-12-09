@@ -11,6 +11,7 @@
     { id: "home", label: "Home", file: "index.html" },
     { id: "gateway", label: "Gateway", file: "gateway.html" },
     { id: "contract", label: "Contract", file: "contract.html" },
+    { id: "cbn", label: "CBN rules", file: "cbn_rules.html" },
     { id: "resolv", label: "Resolv replay", file: "resolv.html" },
     { id: "checklist", label: "Checklist", file: "checklist.html" },
     { id: "results", label: "Results", file: "results.html" },

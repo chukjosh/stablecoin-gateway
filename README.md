@@ -13,9 +13,10 @@ illustrative examples. No real money, tokens or blockchain are used.
 |---|---|
 | **Gateway** | Click a situation card and watch an inbound remittance to a Nigerian bank as an **animation**: a token travels through six stages and the ten framework controls light up one by one (passed, failed or switched off). Completed transfers post to a bank ledger and a token ledger, and the two are reconciled. A master switch turns all controls off, and Speed and Replay controls change the playback. |
 | **Contract** | Click a **Quick try** (mint with one key, above the cap, without reserves, from a frozen wallet, while paused) and read a plain-English explanation. Switch a safeguard off and click it again to see the difference. An advanced panel allows free experiments. |
+| **CBN rules** | The rules of the CBN Regulations for Non-Security Virtual Assets (effective 5 November 2026) written as 21 checks ("compliance as code"). Click a case, such as an algorithmic stablecoin or a peer-to-peer trade with a name mismatch, and see which rules pass or fail, with the clause number and the possible penalty. 55 rule tests check the rules themselves. |
 | **Resolv replay** | Replay the March 2026 key compromise with an animated timeline and price meter, and see which defences stop it, one at a time or together. |
 | **Checklist** | Score a bank's readiness with the 21-question checklist from Appendix B of the report. |
-| **Results** | Run 16 test scenarios (the evaluation of the framework) and read or export the audit log. |
+| **Results** | Run the 16 test scenarios and the 55 CBN rule tests (the evaluation of the framework) and read or export the audit log. |
 | **Guide** | Short help for every page. |
 
 The site is designed to be simple: the home page has a **Start the demo** button, every page explains what to do, and it works on a phone (a one-row swipeable menu, two-column situation cards and a vertical animation).
@@ -61,6 +62,7 @@ stablecoin-gateway/
   tests/run_tests.js        Runs the 16 scenarios from the command line (needs Node.js, optional)
   public/
     index.html              Home
+    cbn_rules.html          CBN rules
     gateway.html            Remittance gateway
     contract.html           Contract safeguards
     resolv.html             Resolv replay
@@ -75,6 +77,7 @@ stablecoin-gateway/
       controls.js           The ten framework controls and the remittance process
       contract.js           Simulated stablecoin contract with safeguards
       scenarios.js          Resolv replay, defence matrix and the 16 test scenarios
+      cbn_rules.js          The 21 CBN rules as checks, ready-made cases and 55 rule tests
       checklistData.js      The 21 checklist questions and the scoring
       store.js              Saves records in the browser and, if available, on the server
       ui.js                 Shared header, footer and helpers
@@ -104,7 +107,10 @@ The 16 scenarios run in the browser on the **Results** page. To run them from a 
 node tests/run_tests.js
 ```
 
-Each scenario states the expected outcome and checks it. All 16 should pass.
+Each scenario states the expected outcome and checks it. All 16 scenarios and all 55 CBN rule tests should pass.
+
+**Note on the CBN rules:** the clause numbers, amounts and deadlines come from a law-firm summary of the
+Regulations (Legal 500, 2026). Check each one against the CBN's own text before relying on it.
 
 ## The server API (optional)
 
